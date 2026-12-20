@@ -17,9 +17,12 @@ repositories {
 }
 
 dependencies {
-    // This dependency is used by the application.
-    implementation(libs.guava)
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("org.seleniumhq.selenium:selenium-java:4.47.0")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
+
 
 testing {
     suites {
@@ -38,7 +41,6 @@ java {
     }
 }
 
-application {
-    // Define the main class for the application.
-    mainClass = "org.example.App"
+tasks.test {
+    useJUnitPlatform()
 }
