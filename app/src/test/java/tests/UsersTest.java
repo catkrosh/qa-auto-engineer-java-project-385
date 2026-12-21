@@ -1,5 +1,6 @@
 package tests;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import pages.BasePage;
 import pages.DriverManager;
@@ -26,57 +27,55 @@ public class UsersTest {
             usersPage.openUsersPage();
             assertTrue(usersPage.isUsersPage());
 
-            var fields = usersPage.getHeader();
+            var fields = usersPage.getHeaderFields();
 
             assertTrue(fields.containsKey("Email"));
             assertTrue(fields.containsKey("First name"));
             assertTrue(fields.containsKey("Last name"));
 
-            var users = usersPage.getUsers();
+            var users = usersPage.getTableData();
             assertEquals(8, users.size());
 
-            usersPage.openAddUserPage();
+            usersPage.openCreatePage();
 
             assertTrue(usersPage.isUserCreatePage());
 
-            usersPage.createOrUpdateUser("mail@example.com", "Robert", "Robertson");
+            assertTrue(usersPage.createOrUpdateUser("mail@example.com", "Robert", "Robertson"));
             usersPage.openUsersPage();
             assertTrue(usersPage.isUsersPage());
 
-            users = usersPage.getUsers();
+            users = usersPage.getTableData();
             assertEquals(9, users.size());
 
             var last = users.getLast();
-            assertEquals("mail@example.com", last[1]);
-            assertEquals("Robert", last[2]);
-            assertEquals("Robertson", last[3]);
+            assertEquals("mail@example.com", last.get("Email"));
+            assertEquals("Robert", last.get("First name"));
+            assertEquals("Robertson", last.get("Last name"));
 
-            usersPage.openEditUser(last[0]);
-            usersPage.isEditUser(last[0]);
+            usersPage.openEditEntry(last.get("Id"));
+            usersPage.isEditUser(last.get("Id"));
 
-            usersPage.createOrUpdateUser("another@example.com", "Bob", "Bobson");
-            assertFalse(usersPage.hasCreateOrUpdateError());
+            assertTrue(usersPage.createOrUpdateUser("another@example.com", "Bob", "Bobson"));
 
-            users = usersPage.getUsers();
+            users = usersPage.getTableData();
             last = users.getLast();
-            assertEquals("another@example.com", last[1]);
-            assertEquals("Bob", last[2]);
-            assertEquals("Bobson", last[3]);
+            assertEquals("another@example.com", last.get("Email"));
+            assertEquals("Bob", last.get("First name"));
+            assertEquals("Bobson", last.get("Last name"));
 
-            usersPage.openEditUser(last[0]);
-            usersPage.isEditUser(last[0]);
-            usersPage.createOrUpdateUser("mail", "Bob", "Bobson");
-            assertTrue(usersPage.hasCreateOrUpdateError());
+            usersPage.openEditEntry(last.get("Id"));
+            usersPage.isEditUser(last.get("Id"));
+            assertFalse(usersPage.createOrUpdateUser("mail", "Bob", "Bobson"));
 
             usersPage.openUsersPage();
 
-            usersPage.deleteUser(last[0]);
-            users = usersPage.getUsers();
+            usersPage.deleteEntry(last.get("Id"));
+            users = usersPage.getTableData();
             last = users.getLast();
             assertEquals(8, users.size());
-            assertEquals("8", last[0]);
+            assertEquals("8", last.get("Id"));
 
-            usersPage.deleteAllUsers();
+            usersPage.deleteAllEntries();
             assertTrue(usersPage.isEmpty());
         }
     }
