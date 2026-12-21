@@ -1,8 +1,6 @@
 package tests;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
-import pages.BasePage;
 import pages.DriverManager;
 import pages.LoginPage;
 import pages.UsersPage;
@@ -24,8 +22,8 @@ public class UsersTest {
             assertTrue(login.isLoggedIn());
 
             var usersPage = new UsersPage();
-            usersPage.openUsersPage();
-            assertTrue(usersPage.isUsersPage());
+            usersPage.openPage();
+            assertTrue(usersPage.isPage());
 
             var fields = usersPage.getHeaderFields();
 
@@ -38,11 +36,11 @@ public class UsersTest {
 
             usersPage.openCreatePage();
 
-            assertTrue(usersPage.isUserCreatePage());
+            assertTrue(usersPage.isElementCreatePage());
 
             assertTrue(usersPage.createOrUpdateUser("mail@example.com", "Robert", "Robertson"));
-            usersPage.openUsersPage();
-            assertTrue(usersPage.isUsersPage());
+            usersPage.openPage();
+            assertTrue(usersPage.isPage());
 
             users = usersPage.getTableData();
             assertEquals(9, users.size());
@@ -53,7 +51,7 @@ public class UsersTest {
             assertEquals("Robertson", last.get("Last name"));
 
             usersPage.openEditEntry(last.get("Id"));
-            usersPage.isEditUser(last.get("Id"));
+            usersPage.isEditElement(last.get("Id"));
 
             assertTrue(usersPage.createOrUpdateUser("another@example.com", "Bob", "Bobson"));
 
@@ -64,10 +62,10 @@ public class UsersTest {
             assertEquals("Bobson", last.get("Last name"));
 
             usersPage.openEditEntry(last.get("Id"));
-            usersPage.isEditUser(last.get("Id"));
+            usersPage.isEditElement(last.get("Id"));
             assertFalse(usersPage.createOrUpdateUser("mail", "Bob", "Bobson"));
 
-            usersPage.openUsersPage();
+            usersPage.openPage();
 
             usersPage.deleteEntry(last.get("Id"));
             users = usersPage.getTableData();

@@ -9,6 +9,29 @@ import java.util.Map;
 
 public class TablePage extends BasePage {
     protected Map<String, Integer> header;
+    protected final String page_identifier;
+
+    TablePage(String page_identifier) {
+        this.page_identifier = page_identifier;
+    }
+
+    public boolean isPage() {
+        return urlEndsWith(page_identifier);
+    }
+
+    public boolean openPage() {
+        findAndClick(By.cssSelector("a[role='menuitem'][href='#/"+page_identifier+"']"));
+
+        return isPage();
+    }
+
+    public boolean isElementCreatePage() {
+        return urlEndsWith(page_identifier+"/create");
+    }
+
+    public boolean isEditElement(String id) {
+        return urlEndsWith(page_identifier+"/" + id);
+    }
 
     public boolean isEmpty() {
         return !findElements(By.cssSelector("div.RaEmpty-message")).isEmpty();
