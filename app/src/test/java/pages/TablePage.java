@@ -7,26 +7,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TablePage extends BasePage {
+public class TablePage extends ContentPage {
     protected Map<String, Integer> header;
-    protected final String page_identifier;
 
-    TablePage(String page_identifier) {
-        this.page_identifier = page_identifier;
-    }
-
-    public boolean isPage() {
-        return urlEndsWith(page_identifier);
-    }
-
-    public boolean openPage() {
-        findAndClick(By.cssSelector("a[role='menuitem'][href='#/"+page_identifier+"']"));
-
-        return isPage();
-    }
-
-    public boolean isElementCreatePage() {
-        return urlEndsWith(page_identifier+"/create");
+    public TablePage(String page_identifier) {
+        super(page_identifier);
     }
 
     public boolean isEditElement(String id) {
@@ -37,14 +22,6 @@ public class TablePage extends BasePage {
         return !findElements(By.cssSelector("div.RaEmpty-message")).isEmpty();
     }
 
-    public boolean openCreatePage() {
-
-        var button = findElements(By.cssSelector("a[aria-label='Create']"));
-
-        button.get(0).click();
-
-        return true;
-    }
     public boolean createOrUpdateEntry(Map<String, String> fields) {
         for(var field : fields.entrySet()) {
             findAndType(By.name(field.getKey()), field.getValue());
@@ -136,11 +113,6 @@ public class TablePage extends BasePage {
     public void deleteEntry(String id) throws InterruptedException {
         markEntry(id);
         clickDelete();
-    }
-
-    public void clickDelete() throws InterruptedException {
-        findAndClick(By.cssSelector("button[aria-label='Delete']"));
-        Thread.sleep(2000);
     }
 
     public void deleteAllEntries() throws InterruptedException {
