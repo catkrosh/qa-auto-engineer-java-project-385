@@ -11,11 +11,10 @@ public class DriverManager implements AutoCloseable {
 
     private static void create() {
         ChromeOptions options = new ChromeOptions();
-        //options.addArguments("--remote-debugging-port=9222");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--disable-gpu");
-        options.addArguments("--remote-debugging-pipe");
+        options.addArguments("--headless");
 
         driver = new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));

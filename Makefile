@@ -1,7 +1,6 @@
 APP_IMAGE ?= hexletprojects/qa_auto_java_testing_kanban_board_project_ru_app
 APP_CONTAINER ?= kanban-app
 APP_PORT ?= 5173
-APP_BASE_URL ?= http://localhost:5173
 .PHONY: start stop restart test install
 
 install:
@@ -16,4 +15,4 @@ stop:
 restart: stop start
 
 test:
-	env APP_BASE_URL=$(APP_BASE_URL) ./gradlew test
+	./gradlew test

@@ -64,8 +64,12 @@ public class BasePage {
         return true;
     }
 
+    public boolean findAndType(String name, String text) {
+        return findAndType(By.name(name), text);
+    }
+
     public boolean findAndClick(By locator) {
-       var wait = new WebDriverWait(driver, Duration.ofSeconds(1));
+       var wait = new WebDriverWait(driver, Duration.ofSeconds(2));
        var element = wait.until(ExpectedConditions.elementToBeClickable(locator));
 
        // var element = findElement(locator);
