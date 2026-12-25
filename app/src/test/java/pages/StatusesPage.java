@@ -1,7 +1,5 @@
 package pages;
 
-import org.openqa.selenium.By;
-
 import java.util.Map;
 
 public class StatusesPage extends TablePage {

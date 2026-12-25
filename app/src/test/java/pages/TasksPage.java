@@ -1,17 +1,13 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 
 public class TasksPage extends ContentPage {
     public TasksPage() {
@@ -19,12 +15,9 @@ public class TasksPage extends ContentPage {
     }
 
     public void clickInput(String label) {
-//        findAndClick(By.cssSelector("input[name='"+label+"_id']"));
+        //        findAndClick(By.cssSelector("input[name='"+label+"_id']"));
 
-        findAndClick(
-                By.cssSelector("div.ra-input-"+label+"_id div.MuiInputBase-root")
-
-        );
+        findAndClick(By.cssSelector("div.ra-input-" + label + "_id div.MuiInputBase-root"));
     }
 
     public void pickInput(int i) {
@@ -35,7 +28,7 @@ public class TasksPage extends ContentPage {
     public boolean pickInput(String value) {
         var elements = findElements(By.cssSelector("ul[role='listbox'] li[role='option']"));
         for (var element : elements) {
-            if(element.getText().equals(value)) {
+            if (element.getText().equals(value)) {
                 element.click();
                 return true;
             }
@@ -55,7 +48,7 @@ public class TasksPage extends ContentPage {
 
         return values;
     }
-    
+
     public void pickDropDown(String label, int i) {
         clickInput(label);
         pickInput(i);
@@ -80,9 +73,11 @@ public class TasksPage extends ContentPage {
         var columns = findElements(By.xpath("//div[@data-rfd-droppable-id]/.."));
 
         int i = 0;
-        for(var column : columns) {
+        for (var column : columns) {
             var header = column.findElement(By.xpath("./h6"));
-            var id = column.findElement(By.xpath("./div[@data-rfd-droppable-id]")).getAttribute("data-rfd-droppable-id");
+            var id =
+                    column.findElement(By.xpath("./div[@data-rfd-droppable-id]"))
+                            .getAttribute("data-rfd-droppable-id");
             statusMap.put(header.getText(), id);
             i++;
         }
@@ -94,10 +89,14 @@ public class TasksPage extends ContentPage {
         var statusMap = mapStatuses();
         var result = new ArrayList<String>();
 
-        var cards = findElements(By.cssSelector("div[data-rfd-droppable-id='"+statusMap.get(status)+"'] div[data-rfd-draggable-id]"));
+        var cards =
+                findElements(
+                        By.cssSelector(
+                                "div[data-rfd-droppable-id='"
+                                        + statusMap.get(status)
+                                        + "'] div[data-rfd-draggable-id]"));
 
-        for(var card : cards)
-        {
+        for (var card : cards) {
             var name = card.findElement(By.cssSelector("div.MuiTypography-h5")).getText();
             result.add(name);
         }
@@ -118,9 +117,9 @@ public class TasksPage extends ContentPage {
     public void openEditTicket(String name) {
         var cards = findElements(By.cssSelector("div[data-rfd-draggable-id]"));
 
-        for(var card : cards) {
+        for (var card : cards) {
             var cardName = card.findElement(By.cssSelector("div.MuiTypography-h5")).getText();
-            if(cardName.equals(name)) {
+            if (cardName.equals(name)) {
                 card.findElement(By.cssSelector("a[aria-label='Edit']")).click();
                 return;
             }
@@ -131,11 +130,15 @@ public class TasksPage extends ContentPage {
         var statusMap = mapStatuses();
         var cards = findElements(By.cssSelector("div[data-rfd-draggable-id]"));
 
-        for(var card : cards) {
+        for (var card : cards) {
             var cardName = card.findElement(By.cssSelector("div.MuiTypography-h5")).getText();
             if (cardName.equals(name)) {
-                var destination = findElement(By.cssSelector("div[data-rfd-droppable-id='" + statusMap.get(to) + "']"));
-                new Actions(driver).clickAndHold(card)
+                var destination =
+                        findElement(
+                                By.cssSelector(
+                                        "div[data-rfd-droppable-id='" + statusMap.get(to) + "']"));
+                new Actions(driver)
+                        .clickAndHold(card)
                         .moveByOffset(0, -5)
                         .pause(Duration.ofMillis(100))
                         .moveToElement(destination)

@@ -7,7 +7,7 @@ import pages.DriverManager;
 public class BaseUiTest {
 
     @Test
-    public void testBasePage () {
+    public void testBasePage() {
         try (var manager = new DriverManager()) {
             var page = new BasePage();
             page.open();

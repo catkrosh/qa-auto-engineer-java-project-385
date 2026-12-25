@@ -1,10 +1,9 @@
 package pages;
 
+import java.time.Duration;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-
-import java.time.Duration;
 
 public class DriverManager implements AutoCloseable {
     private static WebDriver driver;
@@ -21,15 +20,13 @@ public class DriverManager implements AutoCloseable {
     }
 
     public static WebDriver get() {
-        if (driver == null)
-            create();
+        if (driver == null) create();
         return driver;
     }
 
     @Override
     public void close() {
-        if (driver != null)
-            driver.quit();
+        if (driver != null) driver.quit();
         driver = null;
     }
 }

@@ -1,18 +1,17 @@
 package tests;
 
-import org.junit.jupiter.api.Test;
-import pages.DriverManager;
-import pages.LoginPage;
-import pages.TasksPage;
-import pages.UsersPage;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.Test;
+import pages.DriverManager;
+import pages.LoginPage;
+import pages.TasksPage;
+
 public class TasksTest {
     @Test
-    public void testTasksPage () throws InterruptedException {
+    public void testTasksPage() throws InterruptedException {
         try (var manager = new DriverManager()) {
             var login = new LoginPage();
             login.open();
@@ -25,7 +24,6 @@ public class TasksTest {
 
             var tasksPage = new TasksPage();
             assertTrue(tasksPage.openPage());
-
 
             var status_map = tasksPage.mapStatuses();
 
@@ -48,7 +46,6 @@ public class TasksTest {
             tasksPage.pickFilter("assignee", "");
             assertEquals(cards.size(), tasksPage.getCards("Draft").size());
 
-
             tasksPage.pickFilter("label", "critical");
             assertTrue(cards.size() != tasksPage.getCards("Draft").size());
             tasksPage.pickFilter("label", "");
@@ -70,10 +67,6 @@ public class TasksTest {
             tasksPage.openEditTicket("bar");
             tasksPage.clickDelete();
             assertFalse(tasksPage.getCards("To Review").contains("bar"));
-
-
         }
     }
 }
-
-
