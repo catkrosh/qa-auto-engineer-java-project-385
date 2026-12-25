@@ -1,27 +1,20 @@
 package pages;
 
+import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.sql.Driver;
-import java.time.Duration;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class BasePage {
     protected WebDriver driver;
     protected String base_url;
 
     public BasePage() {
-        //this.url = base_url + url;
+        // this.url = base_url + url;
         base_url = System.getenv("APP_BASE_URL");
         this.driver = DriverManager.get();
     }
@@ -30,6 +23,7 @@ public class BasePage {
         System.out.println(base_url);
         driver.get(base_url + url);
     }
+
     public void open() {
         open("");
     }
@@ -69,10 +63,9 @@ public class BasePage {
     }
 
     public boolean findAndClick(By locator) {
-       var wait = new WebDriverWait(driver, Duration.ofSeconds(2));
-       var element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+        var wait = new WebDriverWait(driver, Duration.ofSeconds(4));
 
-       // var element = findElement(locator);
+        var element = wait.until(ExpectedConditions.elementToBeClickable(locator));
 
         element.click();
         return true;
