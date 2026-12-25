@@ -1,16 +1,16 @@
 package tests;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Test;
 import pages.DriverManager;
 import pages.LoginPage;
 import pages.UsersPage;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 public class UsersTest {
 
     @Test
-    public void testBasePage () throws InterruptedException {
+    public void testBasePage() throws InterruptedException {
         try (var manager = new DriverManager()) {
             var login = new LoginPage();
             login.open();

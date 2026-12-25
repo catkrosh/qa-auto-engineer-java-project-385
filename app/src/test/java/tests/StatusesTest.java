@@ -1,15 +1,15 @@
 package tests;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Test;
 import pages.DriverManager;
 import pages.LoginPage;
 import pages.StatusesPage;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 public class StatusesTest {
     @Test
-    public void testStatuses () throws InterruptedException {
+    public void testStatuses() throws InterruptedException {
         try (var manager = new DriverManager()) {
             var login = new LoginPage();
             login.open();
@@ -29,8 +29,6 @@ public class StatusesTest {
             assertTrue(fields.containsKey("Name"));
             assertTrue(fields.containsKey("Slug"));
 
-
-
             var table_size = statusesPage.getTableData().size();
 
             statusesPage.openCreatePage();
@@ -38,7 +36,6 @@ public class StatusesTest {
 
             assertTrue(statusesPage.createOrUpdateStatus("Obsolete", "obsolete"));
             assertTrue(statusesPage.openPage());
-
 
             var statuses = statusesPage.getTableData();
             assertEquals(table_size + 1, statuses.size());

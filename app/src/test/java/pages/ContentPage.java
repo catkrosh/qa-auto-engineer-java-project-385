@@ -14,7 +14,7 @@ public class ContentPage extends BasePage {
     }
 
     public boolean openPage() {
-        findAndClick(By.cssSelector("a[role='menuitem'][href='#/"+page_identifier+"']"));
+        findAndClick(By.cssSelector("a[role='menuitem'][href='#/" + page_identifier + "']"));
 
         return isPage();
     }
@@ -29,16 +29,15 @@ public class ContentPage extends BasePage {
     }
 
     public boolean isElementCreatePage() {
-        return urlEndsWith(page_identifier+"/create");
+        return urlEndsWith(page_identifier + "/create");
     }
 
-    public void clickSave() {
+    public void clickSave() throws InterruptedException {
         findAndClick(By.xpath("//button[@aria-label='Save']"));
+        Thread.sleep(500);
     }
 
     public void clickDelete() throws InterruptedException {
         findAndClick(By.xpath("//button[@aria-label='Delete']"));
-        Thread.sleep(1000);
-
     }
 }
