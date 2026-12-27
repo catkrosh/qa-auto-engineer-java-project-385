@@ -28,16 +28,24 @@ public class BasePage {
         open("");
     }
 
-    public boolean hasElement(By locator) {
-        return !findElements(locator).isEmpty();
-    }
-
     public WebElement findElement(By locator) {
         return driver.findElement(locator);
     }
 
     public List<WebElement> findElements(By locator) {
         return driver.findElements(locator);
+    }
+
+    public boolean hasElement(By locator) {
+        var element = driver.findElements(locator);
+
+        if (element.isEmpty()) return false;
+
+        return element.getFirst().isDisplayed();
+    }
+
+    public boolean hasElementCss(String css) {
+        return hasElement(By.cssSelector(css));
     }
 
     public String getUrl() {

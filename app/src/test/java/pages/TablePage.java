@@ -24,7 +24,9 @@ public class TablePage extends ContentPage {
     public boolean isEmpty() {
         try {
             var wait = new WebDriverWait(driver, Duration.ofSeconds(2));
-            wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector("div.RaEmpty-message")));
+            wait.until(
+                    ExpectedConditions.presenceOfElementLocated(
+                            By.cssSelector("div.RaEmpty-message")));
             return true;
         } catch (TimeoutException e) {
             return false;

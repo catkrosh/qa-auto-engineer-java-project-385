@@ -34,6 +34,6 @@ public class LoginPage extends BasePage {
     }
 
     public boolean isLoggedIn() {
-        return !getUrl().endsWith("login");
+        return hasElementCss("div#main-content");
     }
 }

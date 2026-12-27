@@ -37,7 +37,7 @@ public class TasksTest {
             assertTrue(cards.contains("foo"));
 
             tasksPage.pickFilter("status", "To Review");
-            assertTrue(tasksPage.getCards("Draft").isEmpty());
+            assertTrue(tasksPage.isColumnEmpty("Draft"));
             tasksPage.pickFilter("status", "");
             assertEquals(cards.size(), tasksPage.getCards("Draft").size());
 
